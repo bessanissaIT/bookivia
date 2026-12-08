@@ -1,0 +1,19 @@
+import 'package:material_ui/material_ui.dart';
+
+class FieldLabel extends StatelessWidget {
+  const FieldLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF243B67),
+      ),
+    );
+  }
+}

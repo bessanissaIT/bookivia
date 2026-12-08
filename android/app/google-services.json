@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "58725626398",
+    "project_id": "bookivia-acff1",
+    "storage_bucket": "bookivia-acff1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58725626398:android:39a2a6d36a2ba91f01740f",
+        "android_client_info": {
+          "package_name": "com.example.bookivia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeN9jGNzoWrB_I7OevfaGYxYtHmB1X1YY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
