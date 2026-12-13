@@ -4,10 +4,10 @@ import 'package:bookivia/core/app_snackbar.dart';
 import 'package:bookivia/screens/login_screen.dart';
 import 'package:bookivia/screens/otp_screen.dart';
 import 'package:bookivia/widgets/buttons/primary_button.dart';
-import 'package:bookivia/widgets/custom_text_field.dart';
-import 'package:bookivia/widgets/field_label.dart';
-import 'package:bookivia/widgets/form_card.dart';
-import 'package:bookivia/widgets/header.dart';
+import 'package:bookivia/widgets/forms/custom_text_field.dart';
+import 'package:bookivia/widgets/forms/field_label.dart';
+import 'package:bookivia/widgets/forms/form_card.dart';
+import 'package:bookivia/widgets/common/header.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpScreen extends StatefulWidget {

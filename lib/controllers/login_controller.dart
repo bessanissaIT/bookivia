@@ -19,7 +19,7 @@ class LoginController extends ChangeNotifier {
   }
 
   /// يرجع null إذا نجح، أو نص الخطأ إذا فشل
-    Map<String, String> errors = {};
+  Map<String, String> errors = {};
 
   Future<String?> login() async {
     final phone = phoneController.text.trim();

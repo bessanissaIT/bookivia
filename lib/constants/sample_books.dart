@@ -1,0 +1,66 @@
+import 'package:bookivia/models/book.dart';
+
+// كتب تجريبية مؤقتة
+// TODO: احذفي هالملف لما الباك إند يضيف كتب
+const List<Book> kSampleBooks = [
+  Book(
+    id: '1',
+    title: 'The Midnight Library',
+    category: 'Fiction',
+    author: 'Matt Haig',
+    quantity: 4,
+    price: 2.50,
+    description: 'Between life and death there is a library.',
+    coverUrl: 'assets/images/covers/midnight_library.jpg',
+  ),
+  Book(
+    id: '2',
+    title: 'The Alchemist',
+    category: 'Fiction',
+    author: 'Paulo Coelho',
+    quantity: 3,
+    price: 2.00,
+    description: 'A shepherd boy follows his dream.',
+    coverUrl: 'assets/images/covers/alchemist.jpg',
+  ),
+  Book(
+    id: '3',
+    title: 'Atomic Habits',
+    category: 'Self-Growth',
+    author: 'James Clear',
+    quantity: 6,
+    price: 3.00,
+    description: 'Small changes, remarkable results.',
+    coverUrl: 'assets/images/covers/atomic_habits.jpg',
+  ),
+  Book(
+    id: '4',
+    title: 'Project Hail Mary',
+    category: 'Sci-Fi',
+    author: 'Andy Weir',
+    quantity: 2,
+    price: 3.50,
+    description: 'A lone astronaut must save the earth.',
+    coverUrl: 'assets/images/covers/hail_mary.jpg',
+  ),
+  Book(
+    id: '5',
+    title: 'Thursday Murder Club',
+     category: 'Mystery',
+    author: 'Richard Osman',
+    quantity: 5,
+    price: 2.75,
+    description: 'Four retirees investigate cold cases.',
+    coverUrl: 'assets/images/covers/murder_club.jpg',
+  ),
+  Book(
+    id: '6',
+    title: 'Sapiens',
+    category: 'History', 
+    author: 'Yuval Noah Harari',
+    quantity: 0,
+    price: 3.25,
+    description: 'A brief history of humankind.',
+    coverUrl: 'assets/images/covers/sapiens.jpg',
+  ),
+];
