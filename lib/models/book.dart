@@ -32,4 +32,13 @@ class Book {
       coverUrl: data['coverUrl'] ?? '',
     );
   }
+  Map<String, dynamic> toMap() => {
+      'title': title,
+      'category': category,
+      'author': author,
+      'quantity': quantity,
+      'price': price,
+      'description': description,
+      'coverUrl': coverUrl,
+    };
 }

@@ -2,6 +2,7 @@ import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/login_controller.dart';
 import 'package:bookivia/core/app_snackbar.dart';
 import 'package:bookivia/screens/home_screen.dart';
+import 'package:bookivia/screens/main_shell.dart';
 import 'package:bookivia/screens/sign_up_screen.dart';
 import 'package:bookivia/widgets/buttons/primary_button.dart';
 import 'package:bookivia/widgets/forms/custom_text_field.dart';
@@ -36,7 +37,8 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     showAppMessage(context, 'Logged in successfully');
-    Navigator.pushReplacementNamed(context, HomeScreen.id);
+   // login_screen.dart
+Navigator.pushReplacementNamed(context, MainShell.id);
   }
 
   @override

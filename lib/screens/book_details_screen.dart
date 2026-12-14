@@ -10,6 +10,7 @@ import 'package:bookivia/widgets/book_details/description_card.dart';
 import 'package:bookivia/widgets/book_details/price_quantity_card.dart';
 import 'package:bookivia/widgets/book_details/return_date_field.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:bookivia/controllers/cart_controller.dart';
 
 class BookDetailsScreen extends StatefulWidget {
   const BookDetailsScreen({super.key});
@@ -49,15 +50,21 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     if (picked != null) c.setReturnDate(picked);
   }
 
-  void _onAddToCart() {
-    final error = _controller!.validate();
-    if (error != null) {
-      showAppMessage(context, error);
-      return;
-    }
-    // TODO: إضافة الكتاب للسلة (الطلبات) لما نبنيها
-    showAppMessage(context, 'Added to borrowing cart');
+ void _onAddToCart() {
+  final error = _controller!.validate();
+  if (error != null) {
+    showAppMessage(context, error);
+    return;
   }
+
+  final c = _controller!;
+  final cartError = CartController.instance.addItem(c.book, c.returnDate!);
+  if (cartError != null) {
+    showAppMessage(context, cartError);
+    return;
+  }
+  showAppMessage(context, 'Added to borrowing cart');
+}
 
   @override
   Widget build(BuildContext context) {

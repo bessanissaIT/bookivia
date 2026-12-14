@@ -1,5 +1,6 @@
 import 'package:bookivia/constants/book_constants.dart';
 import 'package:bookivia/constants/constant.dart';
+import 'package:bookivia/controllers/cart_controller.dart';
 import 'package:bookivia/controllers/home_controller.dart';
 import 'package:bookivia/models/book.dart';
 import 'package:bookivia/models/category_books_args.dart';
@@ -10,7 +11,6 @@ import 'package:bookivia/screens/category_books_screen.dart';
 import 'package:bookivia/screens/notifications_screen.dart';
 import 'package:bookivia/screens/search_screen.dart';
 import 'package:bookivia/screens/see_all_screen.dart';
-import 'package:bookivia/widgets/home/app_bottom_nav.dart';
 import 'package:bookivia/widgets/home/categories_list.dart';
 import 'package:bookivia/widgets/home/home_app_bar.dart';
 import 'package:bookivia/widgets/home/home_sections.dart';
@@ -71,17 +71,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kBackgroundColor,
-      appBar: HomeAppBar(
-  cartCount: 2, // TODO: من الطلبات الفعلية لاحقاً
-  onCartTap: () => Navigator.pushNamed(context, CartScreen.id),
-  onNotificationsTap: () =>
-      Navigator.pushNamed(context, NotificationsScreen.id),
-),
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: 0,
-        onTap: (index) {
-          // لاحقاً: التنقل بين Home / My Orders / Favorites / Profile
-        },
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(64),
+        child: ListenableBuilder(
+          listenable: CartController.instance,
+          builder: (context, _) => HomeAppBar(
+            cartCount: CartController.instance.count,
+            onCartTap: () => Navigator.pushNamed(context, CartScreen.id),
+            onNotificationsTap: () =>
+                Navigator.pushNamed(context, NotificationsScreen.id),
+          ),
+        ),
       ),
       body: SafeArea(
         child: RefreshIndicator(
