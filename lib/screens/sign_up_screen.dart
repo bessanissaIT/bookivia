@@ -1,6 +1,8 @@
 import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/sign_up_controller.dart';
 import 'package:bookivia/core/app_snackbar.dart';
+import 'package:bookivia/core/phone_input_formatter.dart';
+import 'package:bookivia/core/validators.dart';
 import 'package:bookivia/screens/login_screen.dart';
 import 'package:bookivia/screens/otp_screen.dart';
 import 'package:bookivia/widgets/buttons/primary_button.dart';
@@ -8,6 +10,7 @@ import 'package:bookivia/widgets/forms/custom_text_field.dart';
 import 'package:bookivia/widgets/forms/field_label.dart';
 import 'package:bookivia/widgets/forms/form_card.dart';
 import 'package:bookivia/widgets/common/header.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -59,14 +62,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     // Extra bottom padding = keyboard height, so the user can
                     // scroll the last fields above the keyboard.
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + keyboardHeight),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      20,
+                      20,
+                      20 + keyboardHeight,
+                    ),
                     child: Column(
                       children: [
                         AppHeader(),
                         const SizedBox(height: 16),
                         FormCard(
                           title: 'Create Account',
-                          subtitle: 'Enter your details to create your account.',
+                          subtitle:
+                              'Enter your details to create your account.',
                           children: [
                             const FieldLabel('Full Name'),
                             const SizedBox(height: 8),
@@ -74,6 +83,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               title: 'Enter full name',
                               controller: _controller.nameController,
                               errorText: _controller.errors['name'],
+                              maxLength: Validators.nameMax,
                               prefixIcon: const Icon(Icons.person, size: 20),
                             ),
                             const SizedBox(height: 20),
@@ -84,6 +94,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               controller: _controller.phoneController,
                               errorText: _controller.errors['phone'],
                               keyboardType: TextInputType.phone,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(r'[0-9+]'),
+                                ),
+                                PhoneInputFormatter(),
+                              ],
                               prefixIcon: const Icon(Icons.phone, size: 20),
                             ),
                             const SizedBox(height: 20),
@@ -104,6 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   size: 20,
                                 ),
                               ),
+                              maxLength: Validators.passwordMax,
                             ),
                             const SizedBox(height: 20),
                             const FieldLabel('Confirm Password'),
@@ -123,6 +140,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   size: 20,
                                 ),
                               ),
+                              maxLength: Validators.passwordMax,
                             ),
                           ],
                         ),

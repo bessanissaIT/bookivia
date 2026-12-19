@@ -10,7 +10,7 @@ String title;
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: 65,
+        height: 56,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: kSecondaryButtonColor,

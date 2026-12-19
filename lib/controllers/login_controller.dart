@@ -9,6 +9,7 @@ class LoginController extends ChangeNotifier {
 
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
+  
 
   bool obscurePassword = true;
   bool isLoading = false;
@@ -23,7 +24,7 @@ class LoginController extends ChangeNotifier {
 
   Future<String?> login() async {
     final phone = phoneController.text.trim();
-    final password = passwordController.text;
+    final password = passwordController.text.trim();
 
     errors = Validators.login(phone: phone, password: password);
     notifyListeners(); // عشان الحقول تتلون

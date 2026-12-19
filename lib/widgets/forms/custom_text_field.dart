@@ -1,5 +1,6 @@
 import 'package:bookivia/constants/constant.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
@@ -11,6 +12,8 @@ class CustomTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.errorText,
+    this.maxLength,
+    this.inputFormatters,
   });
 
   final String title;
@@ -20,6 +23,8 @@ class CustomTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final String? errorText;
+  final int? maxLength;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +33,7 @@ class CustomTextField extends StatelessWidget {
       obscureText: obscureText,
       keyboardType: keyboardType,
       decoration: InputDecoration(
+        counterText: '',
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         hintText: title,
@@ -52,6 +58,8 @@ class CustomTextField extends StatelessWidget {
           borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
       ),
+      maxLength: maxLength,
+      inputFormatters: inputFormatters,
     );
   }
 }
