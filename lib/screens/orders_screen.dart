@@ -1,6 +1,7 @@
 import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/orders_controller.dart';
 import 'package:bookivia/screens/order_details_screen.dart';
+import 'package:bookivia/widgets/common/tab_back_header.dart';
 import 'package:bookivia/widgets/orders/order_card.dart';
 import 'package:bookivia/widgets/orders/orders_tab_switch.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,14 +54,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Text(
-                  'My Orders',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: kPrimaryColor,
-                  ),
-                ),
+               const TabBackHeader(title: 'My Orders'),
                 const SizedBox(height: 20),
                 OrdersTabSwitch(
                   showArchive: _controller.showArchive,

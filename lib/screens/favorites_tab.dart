@@ -1,6 +1,7 @@
 import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/favorites_controller.dart';
 import 'package:bookivia/screens/book_details_screen.dart';
+import 'package:bookivia/widgets/common/tab_back_header.dart';
 import 'package:bookivia/widgets/favorites/favorite_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,25 +23,15 @@ class FavoritesTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Favorites',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: kPrimaryColor,
-                      ),
+                TabBackHeader(
+                  title: 'Favorites',
+                  trailing: Text(
+                    '${items.length} saved',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
-                    Text(
-                      '${items.length} saved',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Expanded(
