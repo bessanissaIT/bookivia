@@ -25,7 +25,7 @@ void initState() {
   super.initState();
   CartController.instance.load();
   OrdersController.instance.start();
-  NotificationsController.instance; // بيبدأ الاستماع
+ NotificationsController.instance.start(); // بيبدأ الاستماع
 }
   @override
   Widget build(BuildContext context) {
