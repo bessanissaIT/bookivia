@@ -1,4 +1,5 @@
 import 'package:bookivia/constants/constant.dart';
+import 'package:bookivia/controllers/favorites_controller.dart';
 import 'package:bookivia/controllers/notifications_controller.dart';
 import 'package:bookivia/screens/welcome_screen.dart';
 import 'package:bookivia/services/auth_service.dart';
@@ -14,6 +15,7 @@ class ProfileTab extends StatelessWidget {
     CartController.instance.reset();
 OrdersController.instance.reset();
 NotificationsController.instance.reset();
+FavoritesController.instance.reset();
 await AuthService().logout();
     await AuthService().logout();
     if (!context.mounted) return;

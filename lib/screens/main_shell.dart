@@ -1,5 +1,6 @@
 import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/cart_controller.dart';
+import 'package:bookivia/controllers/favorites_controller.dart';
 import 'package:bookivia/controllers/notifications_controller.dart';
 import 'package:bookivia/controllers/orders_controller.dart';
 import 'package:bookivia/screens/favorites_tab.dart';
@@ -26,6 +27,7 @@ void initState() {
   CartController.instance.load();
   OrdersController.instance.start();
  NotificationsController.instance.start(); // بيبدأ الاستماع
+ FavoritesController.instance.load();
 }
   @override
   Widget build(BuildContext context) {

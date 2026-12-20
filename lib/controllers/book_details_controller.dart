@@ -1,15 +1,24 @@
 import 'package:bookivia/models/book.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:bookivia/controllers/favorites_controller.dart';
 
 class BookDetailsController extends ChangeNotifier {
-  BookDetailsController({required this.book});
+BookDetailsController({required this.book}) {
+  FavoritesController.instance.addListener(notifyListeners);
+}
 
+@override
+void dispose() {
+  FavoritesController.instance.removeListener(notifyListeners);
+  super.dispose();
+}
   final Book book;
 
   // أقصى مدة استعارة بالأيام
   static const int maxBorrowDays = 14;
 
-  bool isFavorite = false;
+  bool get isFavorite => FavoritesController.instance.isFavorite(book);
+
   DateTime? returnDate;
 
   DateTime get firstDate {
@@ -19,12 +28,7 @@ class BookDetailsController extends ChangeNotifier {
 
   DateTime get lastDate => firstDate.add(const Duration(days: maxBorrowDays));
 
-  void toggleFavorite() {
-    // TODO: حفظ المفضلة عند الباك إند
-    isFavorite = !isFavorite;
-    notifyListeners();
-  }
-
+void toggleFavorite() => FavoritesController.instance.toggle(book);
   void setReturnDate(DateTime date) {
     returnDate = date;
     notifyListeners();
