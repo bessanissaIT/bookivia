@@ -2,6 +2,7 @@ import 'package:bookivia/constants/book_constants.dart';
 import 'package:bookivia/constants/constant.dart';
 import 'package:bookivia/controllers/cart_controller.dart';
 import 'package:bookivia/controllers/home_controller.dart';
+import 'package:bookivia/controllers/notifications_controller.dart';
 import 'package:bookivia/models/book.dart';
 import 'package:bookivia/models/category_books_args.dart';
 import 'package:bookivia/models/see_all_args.dart';
@@ -71,18 +72,22 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kBackgroundColor,
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(64),
-        child: ListenableBuilder(
-          listenable: CartController.instance,
-          builder: (context, _) => HomeAppBar(
-            cartCount: CartController.instance.count,
-            onCartTap: () => Navigator.pushNamed(context, CartScreen.id),
-            onNotificationsTap: () =>
-                Navigator.pushNamed(context, NotificationsScreen.id),
-          ),
-        ),
-      ),
+     appBar: PreferredSize(
+  preferredSize: const Size.fromHeight(64),
+  child: ListenableBuilder(
+    listenable: Listenable.merge([
+      CartController.instance,
+      NotificationsController.instance,
+    ]),
+    builder: (context, _) => HomeAppBar(
+      cartCount: CartController.instance.count,
+      hasNotifications: NotificationsController.instance.count > 0,
+      onCartTap: () => Navigator.pushNamed(context, CartScreen.id),
+      onNotificationsTap: () =>
+          Navigator.pushNamed(context, NotificationsScreen.id),
+    ),
+  ),
+),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: _controller.loadBooks,

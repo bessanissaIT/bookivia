@@ -8,11 +8,13 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.cartCount,
     required this.onCartTap,
     required this.onNotificationsTap,
+    required this.hasNotifications,
   });
 
   final int cartCount;
   final VoidCallback onCartTap;
   final VoidCallback onNotificationsTap;
+  final bool hasNotifications;
 
   @override
   Size get preferredSize => const Size.fromHeight(64);
@@ -47,7 +49,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         const SizedBox(width: 12),
         BadgeIconButton(
           icon: Icons.notifications_none,
-          showDot: true,
+          showDot: hasNotifications,
           onTap: onNotificationsTap,
         ),
         const SizedBox(width: 20),
